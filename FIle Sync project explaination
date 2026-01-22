@@ -1,0 +1,41 @@
+Azure file Sync 
+Azure file Sync -> Sync Group -> Cloud endpoint -> File share 
+
+Basically, it is a file server where “3 servers” which belongs to different places just like “Australia, Canada, United Kingdom” shares there files on cloud, where everyone can easily access the data.
+Example: Just imagine there is a one company called Universal Software Solution Ltd who as 3 head offices (Server) in Australia, Canada, United Kingdom. Australia (server) has 3 files (A,B,C) and Canada has (D,E,F) as well as the United Kingdom has (G, H, I). They all centralised their data on the cloud via using Azure File Sync. For instance, Australia server goanna crash due to an unpredictable situation, but the truth is data (A, B, C) is secured, and another server can also handle the operations of Australia server. 
+
+
+ 
+ 
+When for example Australia server update its file like store new files, impatiently, It will update automatically in server(cloud) by the helping of file sync share agent and everyone can easily used the files. It is a example of whatsapp backup service. When we buy new model and transfer the data from one device to another by using whatsapp backup services. 
+You have to install the agent in each “VM”. After installing the agents in VMs, you can register the VM on storage sync services. 
+ Synchronisation group is a part of AZURE which helps to centralize the data on the cloud, which helps to access the data after disaster recovery. 
+  It is all supported with Windows OS. 
+
+Step 1:
+Create two virtual machines in any of the regions of your choice. 
+•	When u go in a create new disk make sure edit or creating/change size according to your. Basically, it is help to store your date in VMS.
+•	With in a vm you have to attached a extra disk by using run command “diskmgmt.msc”.
+•	Initialized the disk, like a new volume.
+•	Then create the data in the file, for instance: text, img, video etc.
+•	This disk drive is normally a virtual drive that helps to store data in the cloud.
+Step 2:
+ Create the storage account and make sure you select the specific region where you create the VMs.
+•	After creating storage account then go to the file share and create the account of file share as well. 
+•	Therefore, go in Storage sync service and create the account in it as well. Create the file in the same region. 
+•	After it, we need to configure both VMs by going to storage sync services. Under the setting, there is an option of sync “sync groups”. Go in sync group and click on “create a sync group”.
+•	 After these steps, you have to select the storage account which we created. 
+•	Then you have to select Azure file share account which you have created already.
+•	Finally, file sync group have been created like cloud end point. Cloud end point nothing but  the file share we specified that is getting added as the cloud endpoint. When ever we need to sync the data from on network to another. We will go in file share.
+Step 3:
+After created the Sync group we will go into it and at the left side we will go into the registered servers. 
+•	You have to download the file sync agent on all the server(VMs) where you want to sync the data.
+•	Go on the link which is given on the top of it. Open it and copy this link from the web and go to the VMs one by one. 
+•	One more thing. Go into the server manager and in the second option local server and disable the IE enhanced security configuration.  If you not disable it might be you will get error if you try to registered the agent on it. Once you have done all the procedure you have to install the proceed the agents. You can see your server under the registered servers.
+•	After sign in azure agent in the vms, you have to give the id a specific the name of your account. For example: “Azure subscription 1”. 
+•	Then you have to go in VMs and enables the managed identity. 
+Step 4:
+•	After everything now final point is you have to go in sync group where you have created before. Because we have to create the cloud endpoint and server endpoints. NOTE: if you want to access multiple folders in sync group you have to create multiple groups of sync folders.
+•	Then we need to add server endpoints. We need to add the path of file in it.
+•	After complete it you can access the files folder from cloud endpoint.
+
