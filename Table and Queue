@@ -1,0 +1,73 @@
+Table AZ-104
+What is Table in AZ-104?
+It is a service in a Azure Cloud based storage service which helps to store large amount of simple and structure data but not like a traditional based. Most important thing is it has a key, value pair data based. 
+It is a lightweight database option that allows us to store data in a simple format table. 
+ Note: make sure it is not like a SQL. It is a no-SQL type.
+For example: It’s used to save lots of small records like:
+•	User details
+•	App settings
+•	Game scores
+•	Orders list
+•	Student info
+Why do people use Azure Table?
+Because it is:
+•	Very fast – good when apps need quick data
+•	Cheap – cheaper than big databases
+•	Simple – no complex rules like normal databases
+•	Scales big – works even if you have millions of rows
+How do we store data in a table?
+•	Need a storage account.
+•	And create the table from the table option inside the data storage.
+•	Inside the table, you will see the Partition Key, Row Key, and Timestamp
+•	For example: in the Partition Key, it will show the entity, like if an employee is from the finance department, then in 
+•	Partition Key: it will show -> Finance admin. 
+•	Row Key: will show the figure -> 001, and it must be unique. If you write same then it will give error.
+•	Timestamp: will show the time and date when the entity was added.
+•	There are also additional properties you can define: Name, Age, Group, anything you want. These are also called properties
+Note: the main point to be noted is that, for example, in the organization when employees enter, they have to mark their attendance via application which is showing in the company front desk computer or tablet. At the front-end of the application it is showing the simple foam but at the back-end it is added to the foam of table. Like employee name, age, employee number, department, everything is added in the table.
+All the data in the table is recorded as an entity, and multiple entities together are called table storage. We can add 249 properties (age, name, group, department) to the table. You can also add additional tables to it. Till you can reach the maximum capacity of the storage account. 
+
+Azure Queues AZ-104
+
+What is Queues in Azure?
+Queues in Azure are like a “To-Do list”. For example, the system receives the message and starts working on it later on.It is like a FIFO (First in First out) scenario. Basically, two components that want to exchange information between them. Therefore, they will have a dependency between them in terms of exchanging data.  
+Why queues exist (the real problem they solve)?
+If one system sends work to another system directly:
+•	If the receiver is slow → everything slows down
+•	If the receiver is down → work is lost
+•	If too many requests come at once → the app crashes 
+“A queue sits in the middle and fixes this”.
+Simple analogy
+Think of a restaurant order slip system:
+1.	Customer places an order → waiter writes it on a slip
+2.	Slip goes into a tray (this tray = queue)
+3.	Chef takes slips one by one and cooks them
+Even if:
+•	50 customers come at once
+•	The chef is slow
+•	One chef is sick
+The orders are not lost. They just wait their turn.
+What Azure Queue actually is
+Azure Queue (part of Azure Storage Queue) is:
+•	A cloud-based message list
+•	Stores small messages (up to 64 KB each)
+•	Messages wait until a worker/app processes them
+•	Once processed, the message is deleted
+Easy real-world examples
+Example 1: Online shopping website
+You place an order on a website.
+1.	Website saves your order in the database
+2.	Website puts a message into an Azure Queue:
+"Order #12345 needs processing"
+3.	A background service reads messages from the queue and:
+o	Charges payment
+o	Sends confirmation email
+o	Updates stock
+Why queue is useful here:
+Even if 1,000 people order at the same time, the site doesn’t crash. Orders wait in the queue.
+How to use a Queue storage account in Azure?
+•	Create a storage account.
+•	Automatically, it will create a queue account in the storage account on the left-hand side under the data storage.
+•	Then add the massage, and it will be processed like not a traditional massage but like an e-commerce. When you place the order from your system and massage send the message to the store, then they check the order and stock as well. If stock is available, then they send the message back to you.
+
+
